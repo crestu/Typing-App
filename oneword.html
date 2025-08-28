@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>One Word Writer</title>
+  <style>
+    body {
+      background: black;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      font-family: sans-serif;
+    }
+    #word {
+      font-size: 5em;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+    #input {
+      background: black;
+      color: white;
+      border: none;
+      border-bottom: 2px solid white;
+      font-size: 2em;
+      text-align: center;
+      width: 50%;
+      outline: none;
+    }
+    #instructions {
+      margin-top: 20px;
+      font-size: 0.9em;
+      color: gray;
+    }
+  </style>
+</head>
+<body>
+  <div id="word">_</div>
+  <input id="input" type="text" autofocus>
+  <div id="instructions">
+    Type → Space saves word → Enter exports
+  </div>
+
+  <script>
+    const wordDisplay = document.getElementById("word");
+    const input = document.getElementById("input");
+    let words = [];
+
+    input.addEventListener("keydown", (e) => {
+      if (e.key === " ") {
+        e.preventDefault();
+        if (input.value.trim() !== "") {
+          words.push(input.value.trim());
+          input.value = "";
+          wordDisplay.textContent = "_";
+        }
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        const blob = new Blob([words.join(" ")], { type: "text/plain" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "writing.txt";
+        link.click();
+      }
+    });
+
+    input.addEventListener("input", () => {
+      wordDisplay.textContent = input.value || "_";
+    });
+  </script>
+</body>
+</html>
